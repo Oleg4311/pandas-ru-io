@@ -78,7 +78,7 @@ ruff check . && ruff format --check . && mypy
 python scripts/eval_encoding.py        # пересчитать docs/encoding-eval.md
 ```
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -86,4 +86,4 @@ python scripts/eval_encoding.py        # пересчитать docs/encoding-ev
 
 **pandas-ru-io** reads and writes Russian tabular data the way Russian Excel produces it: it detects the encoding (cp1251/cp866/KOI8-R/UTF-8/16/32 — bigram language model with a calibrated confidence, a cp1251 fallback below 0.95), the delimiter, Russian numbers (`1 234,56`, `(500,00)`, `12,5 руб.`) and dates (`05.01.2024`, `5 января 2024 г.`, Excel serials), and keeps codes (INN, account numbers, leading zeros) as strings. It also reads/writes **1C bank-statement** files (`1CClientBankExchange`) and validates INN/SNILS/OGRN/OGRNIP/KPP/BIK/account keys. Every parse returns a `ParseReport`; nothing is silently coerced.
 
-Verified: the validators agree with the independently written npm package `@oleg4311/ru-kit` on ~13,000 values; encoding detection is measured on held-out texts (100% from 20 characters on 400 samples per length, `charset-normalizer` needs ≥200 characters to match; calibration: no errors above confidence 0.95); property tests found and fixed a real model flaw; 11 mutations caught; 148 tests, `mypy --strict`. Honest limits: the encoding is guessed among four families, only technical prose and generated table text were available for evaluation, type inference is heuristic, checks are arithmetic only. Released as a wheel (not on PyPI yet). MIT licensed. Built with Claude.
+Verified: the validators agree with the independently written npm package `@oleg4311/ru-kit` on ~13,000 values; encoding detection is measured on held-out texts (100% from 20 characters on 400 samples per length, `charset-normalizer` needs ≥200 characters to match; calibration: no errors above confidence 0.95); property tests found and fixed a real model flaw; 11 mutations caught; 148 tests, `mypy --strict`. Honest limits: the encoding is guessed among four families, only technical prose and generated table text were available for evaluation, type inference is heuristic, checks are arithmetic only. Released as a wheel (not on PyPI yet). MIT licensed.
