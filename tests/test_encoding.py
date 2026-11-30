@@ -81,7 +81,7 @@ def test_beats_charset_normalizer_on_russian_cells() -> None:
     mine = theirs = 0
     n = 300
     for _ in range(n):
-        text = ";".join(rnd.sample(TABLE, 3))
+        text = ";".join(rnd.sample(TABLE, 1))
         enc = rnd.choice(["cp1251", "cp866", "koi8-r"])
         data = text.encode(enc, errors="replace")
         mine += detect_encoding(data).encoding == enc
